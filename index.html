@@ -8,34 +8,80 @@
         body {
             font-family: Arial, sans-serif;
             text-align: center;
-            margin: 50px;
+            margin: 0;
+            padding: 0;
             background-color: #f4f4f4;
         }
         .container {
+            max-width: 600px;
             background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            display: inline-block;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin: 50px auto;
         }
-        h1 {
+        h1, h2 {
             color: #333;
         }
         p {
             font-size: 18px;
+            color: #555;
+            line-height: 1.6;
         }
-        .contact {
-            margin-top: 20px;
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background: #e4e4e4;
+            margin: 5px 0;
+            padding: 8px;
+            border-radius: 5px;
+        }
+        .contact a {
+            color: #007BFF;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .contact a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Quentin Giraux</h1>
-        <p>Based in Paris, France</p>
-        <p>Looking for professional opportunities in coding</p>
+        <p><strong>Based in Paris, France</strong></p>
+        <p>Seeking professional opportunities in coding</p>
+        
         <div class="contact">
-            <p>Contact me: <a href="mailto:qgiraux@student.42.fr">qgiraux@student.42.fr</a></p>
+            <p>📧 <a href="mailto:qgiraux@student.42.fr">qgiraux@student.42.fr</a></p>
+        </div>
+        
+        <h2>About Me</h2>
+        <p>Passionate software developer transitioning from a strong background in hospitality management. Currently honing coding skills at École 42, Paris, with a focus on problem-solving, teamwork, and adaptability.</p>
+        
+        <h2>Skills</h2>
+        <ul>
+            <li>C, c++, Python, Django</li>
+            <li>HTML, CSS, JavaScript</li>
+            <li>Git, GitHub</li>
+            <li>Algorithms & Problem-Solving</li>
+            <li>Debugging & Code Optimization</li>
+            <li>Agile & Team Collaboration</li>
+            <li>Linux & Bash</li>
+        </ul>
+        
+        <h2>Education</h2>
+        <p><strong>École 42, Paris</strong> (2023 – Present)</p>
+        <p>Project-based learning with a focus on algorithms, system programming, and software development.</p>
+        
+        <h2>Experience</h2>
+        <p><strong>Hospitality Industry (2010 – 2023)</strong></p>
+        <p>Led teams, enhanced customer experiences, and solved operational challenges in high-paced environments.</p>
+        
+        <div class="contact">
+            <p>📧 <a href="mailto:qgiraux@student.42.fr">qgiraux@student.42.fr</a></p>
         </div>
     </div>
 </body>
