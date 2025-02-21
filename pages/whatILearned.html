@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What I Learned</title>
+    <style>
+        body {
+            display: flex;
+            flex-wrap: wrap;
+            font-family: Arial, sans-serif;
+            background-color: #F5F5F5;
+            padding: 20px;
+        }
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .menu, .content {
+                width: 100%;
+                margin: 0;
+            }
+        }
+        .menu {
+            width: 20%;
+            padding: 10px;
+            background-color: #e7e6e6;
+            border: 2px solid #007BFF;
+            position: sticky;
+            top: 0;
+            height: fit-content;
+            margin-right: 2%;
+        }
+        .content {
+            width: 60%;
+            padding: 10px;
+            background-color: #e7e6e6;
+            border: 2px solid #007BFF;
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                width: 100%;
+                margin: 0 0 10px 0;
+                border: none;
+                border-bottom: 2px solid #007BFF;
+            }
+            .content {
+                width: 100%;
+                margin: 0;
+                border: none;
+            }
+        }
+        .menu a {
+            display: block;
+            padding: 10px 0;
+            text-decoration: none;
+            color: #222831;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: rgba(93, 97, 160, 0.418);
+        }
+        .post {
+            margin-bottom: 40px;
+            color: #222831;
+        }
+        .post h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <a href="/index.html">Home</a>
+        <h2>Posts</h2>
+        <a href="#post1">Preparing my work</a>
+        <a href="#post2"></a>
+        <a href="#post3"></a>
+    </div>
+    <div class="content">
+        <div id="post1" class="post">
+            <h2>Preparing my work</h2>
+            <p>Working on projects at 42, I realized a few things about coding.</p>
+            <ul>
+                <li>It's not always about coding!</li>
+            </ul>
+            <h3>It's not always about coding!</h3>
+            <p><b>Preparing tests</b>, automated, repeatable, solid tests, for every component of the project, is the difference between maintainable code and an incomprehensible and barely functioning code, if even that</p>
+            <p><b>Defining the scope of the project</b> means knowing what we are doing, who will use it, for what purpose, and in which context. It is also about making sure the use is easy and pleasant, and that it cannot be abused and exploited. This helps define what will need to be done, but also, and sometimes more importantly, what doesn't need to be done.</p>
+            <p><b>Do not reinvent the wheel!</b> Always start by doing research on any subjects, either through internet, books, or by talking to peers. Sometimes the solutions to a big, urgent problem is simple and someone has already thought of it, and is ready and willing to share their wisdom!</p>
+            <p>And finally, making sure the project is <b>well documented</b>, and that the documentation is up to date, the project is well tested, the tests are up to date. An undocumented code is a code that nobody else can use, maintain, and update. It may be a good code, but it will be a useless code</p>
+        </div>
+        <div id="post2" class="post">
+            <h2></h2>
+            <p></p>
+        </div>
+        <div id="post3" class="post">
+            <h2></h2>
+            <p></p>
+        </div>
+    </div>
+</body>
+</html>
