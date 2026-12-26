@@ -27,8 +27,8 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
 a:hover{text-decoration-thickness:.16em}
 :focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .wrap{max-width:70rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
-.top{display:flex;justify-content:flex-end;padding-top:1.25rem}
-.top button{font:inherit;color:inherit;background:none;border:0;padding:.6rem 0;min-height:44px;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.top{display:flex;justify-content:flex-end;gap:1.5rem;padding-top:1.25rem}
+.top a{padding:.6rem 0}.top button{font:inherit;color:inherit;background:none;border:0;padding:.6rem 0;min-height:44px;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 .intro{padding:clamp(1.5rem,6vw,4.5rem) 0 clamp(3rem,7vw,5.5rem)}
 h1{font-size:clamp(2.6rem,8.2vw,6rem);line-height:1;letter-spacing:-.035em;font-weight:700;margin:0 0 1.75rem;max-width:12em;text-wrap:balance}
 .intro p{font-size:clamp(1.2rem,2.3vw,1.6rem);line-height:1.4;margin:0;max-width:34em}
@@ -54,7 +54,7 @@ h1{font-size:clamp(2.6rem,8.2vw,6rem);line-height:1;letter-spacing:-.035em;font-
 </head>
 <body>
 <div class="wrap">
-<div class="top"><button type="button" id="sw"><span lang="fr"><span lang="en-GB">Read in English</span></span><span lang="en"><span lang="fr-FR">Lire en français</span></span></button></div>
+<div class="top"><a href="cv.html"><span lang="fr">Mon CV</span><span lang="en">My CV</span></a><button type="button" id="sw"><span lang="fr"><span lang="en-GB">Read in English</span></span><span lang="en"><span lang="fr-FR">Lire en français</span></span></button></div>
 <main>
 <header class="intro">
 <h1><span lang="fr">Quentin Giraux fabrique des outils et des jeux.</span><span lang="en">Quentin Giraux makes tools and games.</span></h1>
@@ -126,7 +126,7 @@ h1{font-size:clamp(2.6rem,8.2vw,6rem);line-height:1;letter-spacing:-.035em;font-
 </div>
 <footer class="end"><div class="wrap">
 <h2><span lang="fr">Voir la suite</span><span lang="en">See more</span></h2>
-<p><a href="https://github.com/qgiraux"><span lang="fr">Mon code sur GitHub</span><span lang="en">My code on GitHub</span></a><br><a href="https://hqfrench.itch.io"><span lang="fr">Mes jeux sur itch.io</span><span lang="en">My games on itch.io</span></a></p>
+<p><a href="cv.html"><span lang="fr">Mon CV</span><span lang="en">My CV</span></a><br><a href="https://github.com/qgiraux"><span lang="fr">Mon code sur GitHub</span><span lang="en">My code on GitHub</span></a><br><a href="https://hqfrench.itch.io"><span lang="fr">Mes jeux sur itch.io</span><span lang="en">My games on itch.io</span></a></p>
 </div></footer>
 <script>
 document.getElementById('sw').addEventListener('click',function(){
