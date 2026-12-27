@@ -49,6 +49,13 @@ h1{font-size:clamp(2.6rem,8.2vw,6rem);line-height:1;letter-spacing:-.035em;font-
 .code li p{margin:.2rem 0 0;color:var(--soft)}
 .end{margin-top:clamp(3.5rem,8vw,6rem);background:var(--yellow);padding:clamp(2.5rem,6vw,4rem) 0}
 .end p{margin:0;font-size:clamp(1.2rem,2.3vw,1.6rem);line-height:1.7}
+.dot,.pin{transform-box:fill-box;transform-origin:50% 50%;transition:transform .18s ease-out}
+.pin{transform-origin:50% 100%}
+@media(hover:hover){.grow:hover .dot{transform:scale(1.6)}.grow:hover .pin{transform:scale(1.5)}}
+#tag{transform-origin:318px 180px}
+#tag.swing{animation:swing 1.5s ease-in-out}
+@keyframes swing{15%{transform:rotate(calc(var(--dir,1)*16deg))}38%{transform:rotate(calc(var(--dir,1)*-11deg))}60%{transform:rotate(calc(var(--dir,1)*6deg))}80%{transform:rotate(calc(var(--dir,1)*-3deg))}}
+@media(prefers-reduced-motion:reduce){.dot,.pin{transition:none}#tag.swing{animation:none}}
 @media(max-width:46rem){.wide,.slim{grid-column:1/-1}.pic{height:58vw}.code{grid-template-columns:1fr}}
 </style>
 </head>
@@ -67,7 +74,7 @@ h1{font-size:clamp(2.6rem,8.2vw,6rem);line-height:1;letter-spacing:-.035em;font-
 <div class="pic" style="background:var(--sky)"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <g fill="none" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
 <path d="M-20 90H180L300 210H660" stroke="#e2402f"/><path d="M-20 270H230L390 110H660" stroke="#1b2a5c"/><path d="M110 -20V150L210 250V380" stroke="#1d5c4d"/><path d="M500 -20V380" stroke="#ffd21f"/></g>
-<g fill="#fff" stroke="#1b2a5c" stroke-width="6"><circle cx="110" cy="90" r="15"/><circle cx="210" cy="270" r="15"/><circle cx="310" cy="200" r="17"/><circle cx="500" cy="110" r="15"/><circle cx="500" cy="210" r="15"/><circle cx="40" cy="270" r="9"/><circle cx="400" cy="210" r="9"/><circle cx="500" cy="300" r="9"/><circle cx="590" cy="110" r="9"/></g>
+<g fill="#fff" stroke="#1b2a5c" stroke-width="6"><g class="grow"><circle cx="110" cy="90" r="28" fill="transparent" stroke="none"/><circle class="dot" cx="110" cy="90" r="15"/></g><g class="grow"><circle cx="210" cy="270" r="28" fill="transparent" stroke="none"/><circle class="dot" cx="210" cy="270" r="15"/></g><g class="grow"><circle cx="310" cy="200" r="30" fill="transparent" stroke="none"/><circle class="dot" cx="310" cy="200" r="17"/></g><g class="grow"><circle cx="500" cy="110" r="28" fill="transparent" stroke="none"/><circle class="dot" cx="500" cy="110" r="15"/></g><g class="grow"><circle cx="500" cy="210" r="28" fill="transparent" stroke="none"/><circle class="dot" cx="500" cy="210" r="15"/></g><g class="grow"><circle cx="40" cy="270" r="22" fill="transparent" stroke="none"/><circle class="dot" cx="40" cy="270" r="9"/></g><g class="grow"><circle cx="400" cy="210" r="22" fill="transparent" stroke="none"/><circle class="dot" cx="400" cy="210" r="9"/></g><g class="grow"><circle cx="500" cy="300" r="22" fill="transparent" stroke="none"/><circle class="dot" cx="500" cy="300" r="9"/></g><g class="grow"><circle cx="590" cy="110" r="22" fill="transparent" stroke="none"/><circle class="dot" cx="590" cy="110" r="9"/></g></g>
 </svg></div>
 <h2>Métro &amp; RER de Paris : les stats</h2>
 <p lang="fr">Les retards et suppressions du RER et l’attente entre deux métros, calculés à partir des données temps réel.</p>
@@ -76,8 +83,8 @@ h1{font-size:clamp(2.6rem,8.2vw,6rem);line-height:1;letter-spacing:-.035em;font-
 
 <a class="work slim" href="https://qgiraux.github.io/inflation_calculator/">
 <div class="pic" style="background:var(--yellow)"><svg viewBox="0 0 440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<g transform="rotate(-9 220 180)"><path d="M95 95H290L365 180L290 265H95Z" fill="#fff" stroke="#1b2a5c" stroke-width="7" stroke-linejoin="round"/><circle cx="318" cy="180" r="11" fill="#ffd21f" stroke="#1b2a5c" stroke-width="7"/>
-<g stroke="#1b2a5c" stroke-width="15" fill="none"><circle cx="153" cy="153" r="19"/><circle cx="224" cy="210" r="19"/><path d="M232 128L145 235" stroke-linecap="round"/></g></g>
+<g transform="rotate(-9 220 180)"><g id="tag"><path d="M95 95H290L365 180L290 265H95Z" fill="#fff" stroke="#1b2a5c" stroke-width="7" stroke-linejoin="round"/><circle cx="318" cy="180" r="11" fill="#ffd21f" stroke="#1b2a5c" stroke-width="7"/>
+<g stroke="#1b2a5c" stroke-width="15" fill="none"><circle cx="153" cy="153" r="19"/><circle cx="224" cy="210" r="19"/><path d="M232 128L145 235" stroke-linecap="round"/></g></g></g>
 <path d="M329 160C365 110 400 80 460 70" fill="none" stroke="#1b2a5c" stroke-width="5"/>
 </svg></div>
 <h2>Mon inflation</h2>
@@ -139,8 +146,13 @@ for(var i=0;i<26;i++){var a=i*2.4,r=135+(i*37%75),x=220+r*1.15*Math.cos(a),y=180
 mob+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9" fill="'+c[i%3]+'"/>'}
 document.getElementById('mob').innerHTML=mob;
 var pins='';[[250,130,1],[355,105,1],[405,200,1],[290,235,1],[225,205,1],[70,190,0],[120,45,0],[560,90,0],[590,240,0],[480,320,0],[60,330,0]].forEach(function(p){
-pins+='<path transform="translate('+p[0]+' '+p[1]+')" d="M0 0C-5 -12 -15 -17 -15 -29A15 15 0 0 1 15 -29C15 -17 5 -12 0 0Z" fill="'+(p[2]?'#e2402f':'#fff')+'"/>'});
+pins+='<g class="grow" transform="translate('+p[0]+' '+p[1]+')"><circle cy="-26" r="27" fill="transparent"/><path class="pin" d="M0 0C-5 -12 -15 -17 -15 -29A15 15 0 0 1 15 -29C15 -17 5 -12 0 0Z" fill="'+(p[2]?'#e2402f':'#fff')+'"/></g>'});
 document.getElementById('pins').innerHTML=pins;
+// The price tag swings on its string, pushed by the mouse.
+var tag=document.getElementById('tag');
+tag.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;
+var b=tag.getBoundingClientRect();tag.style.setProperty('--dir',e.clientY>b.top+b.height/2?1:-1);tag.classList.add('swing')});
+tag.addEventListener('animationend',function(){tag.classList.remove('swing')});
 // The dragon turns towards the pointer.
 var d=document.getElementById('dragon');
 addEventListener('pointermove',function(e){var b=d.ownerSVGElement.getBoundingClientRect();
